@@ -1,6 +1,7 @@
 import os
 from dotenv import load_dotenv
 from flask import Flask, jsonify, render_template, request
+from flask_cors import CORS
 
 from config import Config
 from routes.research import research_bp
@@ -13,6 +14,9 @@ def create_app():
     """Create and configure the Flask application."""
     app = Flask(__name__)
     app.config.from_object(Config)
+
+    cors_origins = os.getenv("CORS_ORIGINS", "*").strip() or "*"
+    CORS(app, resources={r"/api/*": {"origins": cors_origins}})
 
     # Register API blueprints
     app.register_blueprint(research_bp)

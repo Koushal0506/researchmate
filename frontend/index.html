@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResearchMate — Multi-Agent AI Research Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="app-shell">
+        <!-- Mobile Header -->
+        <header class="mobile-header">
+            <div class="brand">
+                <span class="brand-icon"><i data-lucide="sparkles"></i></span>
+                <span class="brand-name">ResearchMate</span>
+            </div>
+            <button id="menu-toggle" class="icon-btn" aria-label="Toggle navigation">
+                <i data-lucide="menu"></i>
+            </button>
+        </header>
+
+        <!-- Sidebar Navigation -->
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <div class="brand">
+                    <span class="brand-icon"><i data-lucide="sparkles"></i></span>
+                    <div>
+                        <span class="brand-name">ResearchMate</span>
+                        <span class="brand-tag">Multi-Agent AI</span>
+                    </div>
+                </div>
+                <button id="menu-close" class="icon-btn mobile-only" aria-label="Close navigation">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav" aria-label="Primary">
+                <a href="#overview" class="nav-item active" data-section="overview">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Overview</span>
+                </a>
+                <a href="#workspace" class="nav-item" data-section="workspace">
+                    <i data-lucide="search"></i>
+                    <span>New Research</span>
+                </a>
+                <a href="#agents" class="nav-item" data-section="agents">
+                    <i data-lucide="cpu"></i>
+                    <span>Agent Monitor</span>
+                </a>
+                <a href="#report-preview" class="nav-item" data-section="report-preview">
+                    <i data-lucide="file-text"></i>
+                    <span>Report Preview</span>
+                </a>
+                <a href="#history" class="nav-item" data-section="history">
+                    <i data-lucide="history"></i>
+                    <span>Research History</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="system-status">
+                    <span class="status-dot connected"></span>
+                    <div>
+                        <p class="status-title">System Ready</p>
+                        <p class="status-sub">Agents + Tavily + DB</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Backdrop for mobile sidebar -->
+        <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Landing / Overview Hero -->
+            <section id="overview" class="hero-card fade-in">
+                <div class="hero-badge">
+                    <i data-lucide="layers"></i>
+                    <span>Multi-Agent Research Architecture</span>
+                </div>
+                <h1>ResearchMate</h1>
+                <p class="hero-description">
+                    An AI-powered multi-agent research assistant designed to coordinate specialized agents
+                    for information gathering, critical analysis, fact verification, summarization, and structured report generation.
+                </p>
+            </section>
+
+            <!-- Research Input Workspace -->
+            <section id="workspace" class="card fade-in">
+                <div class="card-header">
+                    <div>
+                        <h2>Start a Research Session</h2>
+                        <p class="card-subtitle">Enter a topic and select your preferred research depth.</p>
+                    </div>
+                </div>
+
+                <form id="research-form" class="research-form">
+                    <div class="input-group">
+                        <label for="research-topic" class="sr-only">Research Topic</label>
+                        <div class="input-wrapper">
+                            <i data-lucide="compass" class="input-icon"></i>
+                            <input
+                                type="text"
+                                id="research-topic"
+                                class="topic-input"
+                                placeholder="Enter a research topic, question, or hypothesis..."
+                                autocomplete="off"
+                            >
+                        </div>
+                        <button type="submit" id="start-research-btn" class="btn-primary">
+                            <i data-lucide="play"></i>
+                            <span>Start Research</span>
+                        </button>
+                    </div>
+
+                    <div class="depth-section">
+                        <span class="depth-label">Research Depth:</span>
+                        <div class="depth-options" role="radiogroup" aria-label="Research Depth">
+                            <button type="button" class="depth-btn" data-depth="quick" aria-pressed="false">
+                                <i data-lucide="zap"></i>
+                                <span>Quick</span>
+                            </button>
+                            <button type="button" class="depth-btn active" data-depth="standard" aria-pressed="true">
+                                <i data-lucide="sliders-horizontal"></i>
+                                <span>Standard</span>
+                            </button>
+                            <button type="button" class="depth-btn" data-depth="detailed" aria-pressed="false">
+                                <i data-lucide="microscope"></i>
+                                <span>Detailed</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="form-feedback" class="form-feedback hidden" role="status" aria-live="polite"></div>
+                </form>
+            </section>
+
+            <!-- Agent Monitoring Section -->
+            <section id="agents" class="section-block fade-in">
+                <div class="section-header">
+                    <div>
+                        <h2>Agent Pipeline Monitor</h2>
+                        <p class="section-subtitle">Real-time status of the five specialized research agents.</p>
+                    </div>
+                    <span class="pill-badge">5 Agents Configured</span>
+                </div>
+
+                <div class="agents-grid">
+                    <article class="agent-card" data-agent="research">
+                        <div class="agent-top">
+                            <div class="agent-icon"><i data-lucide="globe"></i></div>
+                            <span class="agent-state idle">Idle</span>
+                        </div>
+                        <h3>Research Agent</h3>
+                        <p>Discovers and collects relevant sources, papers, and references for the topic.</p>
+                    </article>
+
+                    <article class="agent-card" data-agent="analysis">
+                        <div class="agent-top">
+                            <div class="agent-icon"><i data-lucide="bar-chart-3"></i></div>
+                            <span class="agent-state idle">Idle</span>
+                        </div>
+                        <h3>Analysis Agent</h3>
+                        <p>Identifies patterns, compares findings, and extracts key insights across sources.</p>
+                    </article>
+
+                    <article class="agent-card" data-agent="fact_verification">
+                        <div class="agent-top">
+                            <div class="agent-icon"><i data-lucide="shield-check"></i></div>
+                            <span class="agent-state idle">Idle</span>
+                        </div>
+                        <h3>Fact Verification Agent</h3>
+                        <p>Cross-checks claims against reliable references to ensure factual accuracy.</p>
+                    </article>
+
+                    <article class="agent-card" data-agent="summary">
+                        <div class="agent-top">
+                            <div class="agent-icon"><i data-lucide="list-collapse"></i></div>
+                            <span class="agent-state idle">Idle</span>
+                        </div>
+                        <h3>Summary Agent</h3>
+                        <p>Distills verified findings into clear, concise executive takeaways.</p>
+                    </article>
+
+                    <article class="agent-card" data-agent="report_generation">
+                        <div class="agent-top">
+                            <div class="agent-icon"><i data-lucide="file-check-2"></i></div>
+                            <span class="agent-state idle">Idle</span>
+                        </div>
+                        <h3>Report Generation Agent</h3>
+                        <p>Compiles the final structured research report ready for review and export.</p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Bottom Grid: Report Preview & Research History -->
+            <div class="bottom-grid">
+                <!-- Report Preview Section -->
+                <section id="report-preview" class="card fade-in">
+                    <div class="card-header">
+                        <div>
+                            <h2>Report Preview</h2>
+                            <p class="card-subtitle">Initial research overview generated by Gemini.</p>
+                        </div>
+                        <div class="card-actions">
+                            <button type="button" id="copy-report-btn" class="btn-secondary" disabled title="Copy report">
+                                <i data-lucide="copy"></i>
+                                <span>Copy</span>
+                            </button>
+                            <button type="button" id="download-pdf-btn" class="btn-secondary" disabled title="Download PDF">
+                                <i data-lucide="download"></i>
+                                <span>Download PDF</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="report-empty-state" class="empty-state">
+                        <div class="empty-icon"><i data-lucide="file-text"></i></div>
+                        <h3>No Report Generated Yet</h3>
+                        <p>
+                            Enter a research topic above and click Start Research to generate an initial overview.
+                        </p>
+                    </div>
+
+                    <div id="report-content" class="report-content hidden">
+                        <div class="report-meta">
+                            <span id="report-topic-label" class="report-topic"></span>
+                            <span id="report-depth-badge" class="pill-badge"></span>
+                        </div>
+                        <div id="report-body" class="report-body"></div>
+                    </div>
+                </section>
+
+                <!-- Research History Section -->
+                <section id="history" class="card fade-in">
+                    <div class="card-header">
+                        <div>
+                            <h2>Research History</h2>
+                            <p class="card-subtitle">Previously saved research reports.</p>
+                        </div>
+                        <button type="button" id="refresh-history-btn" class="btn-secondary" title="Refresh history">
+                            <i data-lucide="refresh-cw"></i>
+                            <span>Refresh</span>
+                        </button>
+                    </div>
+
+                    <div id="history-error" class="form-feedback error hidden"></div>
+
+                    <div id="history-empty-state" class="empty-state">
+                        <div class="empty-icon"><i data-lucide="clock"></i></div>
+                        <h3>No Research History</h3>
+                        <p>
+                            Completed research reports saved to MongoDB will appear here.
+                        </p>
+                    </div>
+
+                    <div id="history-list" class="history-list hidden"></div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="./config.js"></script>
+    <script src="./js/main.js"></script>
+</body>
+</html>

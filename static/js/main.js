@@ -193,10 +193,13 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    const API_BASE = (window.RESEARCHMATE_API_BASE || "").replace(/\/$/, "");
+
+    // Load saved research history on startup
     async function loadHistory() {
         historyError.classList.add("hidden");
         try {
-            const response = await fetch("/api/history");
+            const response = await fetch(`${API_BASE}/api/history`);
             const result = await response.json();
             if (!response.ok) {
                 historyError.textContent = result.error || "Unable to load research history.";
@@ -213,7 +216,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     async function deleteHistoryItem(id) {
         try {
-            const response = await fetch(`/api/history/${id}`, { method: "DELETE" });
+            const response = await fetch(`${API_BASE}/api/history/${id}`, { method: "DELETE" });
             if (!response.ok) {
                 const err = await response.json();
                 historyError.textContent = err.error || "Failed to delete report.";
@@ -264,9 +267,9 @@ document.addEventListener("DOMContentLoaded", () => {
             try {
                 let response;
                 if (currentReport.id) {
-                    response = await fetch(`/api/history/${currentReport.id}/pdf`);
+                    response = await fetch(`${API_BASE}/api/history/${currentReport.id}/pdf`);
                 } else {
-                    response = await fetch("/api/report/pdf", {
+                    response = await fetch(`${API_BASE}/api/report/pdf`, {
                         method: "POST",
                         headers: { "Content-Type": "application/json" },
                         body: JSON.stringify(currentReport),
@@ -320,7 +323,7 @@ document.addEventListener("DOMContentLoaded", () => {
             showFeedback("loading", "Running 5-agent LangGraph research workflow...");
 
             try {
-                const response = await fetch("/api/research/stream", {
+                const response = await fetch(`${API_BASE}/api/research/stream`, {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json",
