@@ -1,13 +1,13 @@
-from services.gemini_service import (
-    GeminiConfigError,
-    GeminiRateLimitError,
-    GeminiServiceError,
+from services.llm_service import (
+    LLMConfigError,
+    LLMRateLimitError,
+    LLMServiceError,
     generate_text,
 )
 
 
 def execute_agent_step(state: dict, agent_key: str, output_field: str, prompt: str) -> dict:
-    """Run a single agent prompt via Gemini and update shared workflow state."""
+    """Run a single agent prompt via the Groq LLM service and update shared state."""
     statuses = dict(state.get("agent_statuses", {}))
 
     if state.get("error"):
@@ -15,13 +15,13 @@ def execute_agent_step(state: dict, agent_key: str, output_field: str, prompt: s
 
     try:
         output = generate_text(prompt)
-    except GeminiConfigError as exc:
+    except LLMConfigError as exc:
         statuses[agent_key] = "failed"
         return {"agent_statuses": statuses, "error": str(exc), "error_code": 401}
-    except GeminiRateLimitError as exc:
+    except LLMRateLimitError as exc:
         statuses[agent_key] = "failed"
         return {"agent_statuses": statuses, "error": str(exc), "error_code": 429}
-    except GeminiServiceError as exc:
+    except LLMServiceError as exc:
         statuses[agent_key] = "failed"
         return {"agent_statuses": statuses, "error": str(exc), "error_code": 502}
     except Exception as exc:

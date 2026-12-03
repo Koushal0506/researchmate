@@ -1,6 +1,6 @@
 # ResearchMate – Multi-Agent AI Research Assistant
 
-ResearchMate is a full-stack Flask application that coordinates five specialized AI agents with **LangGraph**, **Google Gemini**, **Tavily Search**, **MongoDB Atlas**, and **ReportLab** to conduct web-backed research, verify claims, and generate downloadable PDF reports.
+ResearchMate is a full-stack Flask application that coordinates five specialized AI agents with **LangGraph**, **Groq API** (via the OpenAI Python SDK), **Tavily Search**, **MongoDB Atlas**, and **ReportLab** to conduct web-backed research, verify claims, and generate downloadable PDF reports.
 
 ## Project Structure
 
@@ -23,7 +23,7 @@ ResearchMate is a full-stack Flask application that coordinates five specialized
 ├── routes/
 │   └── research.py                     # REST & streaming NDJSON API endpoints
 ├── services/
-│   ├── gemini_service.py               # Google Gemini API client
+│   ├── llm_service.py                # Groq LLM client (OpenAI-compatible SDK)
 │   ├── tavily_service.py               # Tavily web search & URL deduplication
 │   ├── db_service.py                   # MongoDB Atlas CRUD operations
 │   └── pdf_service.py                  # ReportLab PDF generator
@@ -67,11 +67,12 @@ ResearchMate is a full-stack Flask application that coordinates five specialized
    ```env
    FLASK_ENV=development
    SECRET_KEY=replace-with-a-random-secret-key
-   GEMINI_API_KEY=your-gemini-api-key
+   GROQ_API_KEY=your_groq_api_key
+   GROQ_MODEL=openai/gpt-oss-120b
    TAVILY_API_KEY=your-tavily-api-key
    MONGO_URI=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/researchmate?retryWrites=true&w=majority
    ```
-   - **Gemini API Key:** Create one at [Google AI Studio](https://aistudio.google.com/apikey).
+   - **Groq API Key:** Create one at [Groq Console](https://console.groq.com/keys).
    - **Tavily API Key:** Create one at [Tavily](https://app.tavily.com/).
    - **MongoDB Atlas URI:** Create a free cluster on [MongoDB Atlas](https://www.mongodb.com/atlas) and copy your connection string.
    - **Security Note:** `.env` is ignored by `.gitignore` and must never be committed to GitHub.
@@ -95,4 +96,4 @@ Open `http://127.0.0.1:5000` in your browser.
    ```bash
    gunicorn app:app --bind 0.0.0.0:$PORT --timeout 120
    ```
-5. Add all environment variables (`FLASK_ENV=production`, `SECRET_KEY`, `GEMINI_API_KEY`, `TAVILY_API_KEY`, `MONGO_URI`) in your hosting provider's dashboard.
+5. Add all environment variables (`FLASK_ENV=production`, `SECRET_KEY`, `GROQ_API_KEY`, `GROQ_MODEL`, `TAVILY_API_KEY`, `MONGO_URI`) in your hosting provider's dashboard.

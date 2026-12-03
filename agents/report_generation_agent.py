@@ -5,7 +5,6 @@ def run_report_generation_agent(state: dict) -> dict:
     """Combine all agent outputs and real source links into a final research report."""
     topic = state["topic"]
     depth = state.get("depth", "standard")
-    research_notes = state.get("research_notes", "")
     analysis = state.get("analysis", "")
     fact_verification = state.get("fact_verification", "")
     summary = state.get("summary", "")
@@ -22,7 +21,6 @@ def run_report_generation_agent(state: dict) -> dict:
         f"Executive Summary:\n{summary}\n\n"
         f"Key Analysis:\n{analysis}\n\n"
         f"Fact Verification:\n{fact_verification}\n\n"
-        f"Research Notes:\n{research_notes}\n\n"
         f"Verified Source List (ONLY use these exact URLs):\n{source_list}\n\n"
         f"Task: Combine these outputs into a comprehensive, well-structured research report "
         f"using these exact markdown headings:\n"
